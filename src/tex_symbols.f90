@@ -120,11 +120,11 @@ module tex_symbols
     'ooooooobooooooooroborrrroborooorroorroooooroorooorrrrrrrrrooooooooooooorooorrroororoorrroororooooooo'// &
     'oooaboorrrrborrorrobraorSbSSSSSobbSSSoooorrorbbbbbbrbbbooboabrrroobbbooorrrrrrrrorSobrrbbrrrooorrrrr'// &
     'ooooaoobooobbrrboooooobbbrrrroooaarrrrrrrraoooorSoorarrrrrrrrorrrrrrbrrrroorrroooorroooorSSSorarrroo'// &
-    'SSbSaroarao(r(((ab((ro((,orrrrrrrrrrrrbrrrrbrrrr((bror((rr((rrrorrrrrrrrrrbo(orr)rb(rorroorooorrrbar'// &
+    'SSbSaroarao(r(((ab((r(((,orrrrrrrrrrrrbrrrrbrrrr((bror((rr((rrrorrrrrrrrrrbo(orr)rb(rorroorooorrrbar'// &
     'rrrrroroorrrorrorrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrarrrobooSSSSaabbrbbrroraarbborrrrrrrroSraSoroo'// &
-    ')r)))))rro))oor))barrrrrrrrbr))o))b)bro,borrarrrrrSbrrooobbrrrroobbraarrrrrrrrrrrrrrrSrrrrrroraooooo'// &
+    ')r)))))rr)))oor))barrrrrrrrbr))o))b)bro,borrarrrrrSbrrooobbrrrroobbraarrrrrrrrrrrrrrrSrrrrrroraooooo'// &
     'oooooooooooooooooooooooooooraorrbrooobrrbrrrrr(bbrrrrbar)roooooooooooooaoaoSaaraaorrrrarrrorrobroboo'// &
-    'baoaooo'
+    'baoa(o)'
   integer, parameter :: codes(438) = [ &
     163, 165, 167, 169, 171, 172, 174, 176, 177, 182, 183, 187, 215, 247, 305, 567, 945, 946, 947, 948, 949, 950, 951, 952, &
     953, 954, 955, 956, 957, 958, 959, 960, 961, 962, 963, 964, 965, 966, 967, 968, 969, 977, 981, 982, 1008, 1009, 1013, 1014, &

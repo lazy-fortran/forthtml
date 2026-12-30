@@ -26,7 +26,7 @@ o textquotedblright” textdollar$ textellipsis… guillemotleft« guillemotrigh
 o aa å AA Å i ı j ȷ lq‘ rq’ textpm± texttimes× textregistered® texttrademark™ textquotesingle' textsection§ textparagraph¶ P¶ S§
 o dots… dotsc… dotso… dotsb⋯ dotsm⋯ dotsi⋯ idotsint∫⋯∫ hdots… mathellipsis… ldots… cdots⋯ vdots⋮ ddots⋱ iddots⋰ adots⋰ hbar ℏ hslash ℏ
 o Alpha Α Beta Β Epsilon Ε Zeta Ζ Eta Η Iota Ι Kappa Κ Mu Μ Nu Ν Omicron Ο Rho Ρ Tau Τ Chi Χ Digamma Ϝ thetasym ϑ checkmark✓ square□ Box□
-o varheartsuit♥ vardiamondsuit♦ varspadesuit♠ varclubsuit♣ lbrace{ rbrace} flat♭ sharp♯ natural♮ varGamma 𝛤 varDelta 𝛥 varTheta 𝛩 varLambda 𝛬 varXi 𝛯 varPi 𝛱 varSigma 𝛴 varUpsilon 𝛶 varPhi 𝛷
+o varheartsuit♥ vardiamondsuit♦ varspadesuit♠ varclubsuit♣ flat♭ sharp♯ natural♮ varGamma 𝛤 varDelta 𝛥 varTheta 𝛩 varLambda 𝛬 varXi 𝛯 varPi 𝛱 varSigma 𝛴 varUpsilon 𝛶 varPhi 𝛷
 o varPsi 𝛹 varOmega 𝛺 partial∂ nabla∇ BbbZ ℤ BbbR ℝ BbbN ℕ BbbC ℂ BbbQ ℚ qed□ blacksquare■ Diamond◇ lightning↯ Earth♁ Sun☉ astrosun☉
 a imath ı jmath ȷ omicron ο epsi ε straightepsilon ϵ straightphi ϕ vartheta ϑ varkappa ϰ varrho ϱ varpi ϖ varsigma ς varphi φ phi ϕ epsilon ϵ varepsilon ε
 r Coloneq∷− Eqcolon−∷ approxcoloncolon≈∷ colonapprox:≈ Colonapprox∷≈ colonsim:∼ Colonsim∷∼ simcolon∼: simcoloncolon∼∷ mapsfrom↤ ncong≇
@@ -36,7 +36,7 @@ S pvint⨍
 o Bbbk 𝕜 VERT|
 ( ulcorner⌜ llcorner⌞ lBrace⦃ lang⟨ langle⟨ lvert| lVert‖ lgroup⟮ llbracket⟦ lBrack⟦ lbrack[ lparen( lAngle⟪ lmoustache⎰ llparenthesis⦇ lfloor⌊ lceil⌈
 ) urcorner⌝ lrcorner⌟ rBrace⦄ rang⟩ rangle⟩ rvert| rVert‖ rgroup⟯ rrbracket⟧ rBrack⟧ rbrack] rparen) rAngle⟫ rmoustache⎱ rrparenthesis⦈ rfloor⌋ rceil⌉
-o vert| Vert‖ | ‖ backslash\\ textbardbl‖ { { } } $ $ % % & & _ _ # #
+o vert| Vert‖ | ‖ backslash\\ textbardbl‖ $ $ % % & & _ _ # #
 , ldotp. semicolon;
 """
 

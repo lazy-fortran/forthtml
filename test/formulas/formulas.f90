@@ -64,6 +64,9 @@ contains
     call shape('1.5x', '1.5 x')
     call shape('\text{if α<b & }x', 'if α<b &  x')
     call shape('a\%\_\$ % words', 'a %_$')
+    call holds('\{-1\}', '<mo form="prefix">−</mo>')             ! a sign of a number, not between two
+    call holds('a-1', '<mo form="infix">−</mo>')
+    call holds('a \pmod{n}', '<mspace')
     call shape('\mathtt{n\_layers}', '𝚗_𝚕𝚊𝚢𝚎𝚛𝚜')
   end subroutine check_shapes
 
@@ -95,6 +98,14 @@ contains
     call text_of(page, 'annotation', found)
     call compare(tex//' in the annotation', found, tex)
   end subroutine shape
+
+  subroutine holds(tex, part)
+    character(len=*), intent(in) :: tex, part
+    logical :: is_right
+    out%length = 0
+    call formula_to_mathml(tex, .false., tree, out, is_right)
+    if (index(out%bytes(1:out%length), part) == 0) call compare(tex, out%bytes(1:out%length), part)
+  end subroutine holds
 
   subroutine check_refused()
     character(len=*), parameter :: wrong(*) = [character(len=32) :: '\frac{a}', '{x', 'x}', '\unknown', &

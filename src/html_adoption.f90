@@ -117,9 +117,9 @@ contains
       end if
       call copy_element(tree, node, copy)
       b%formatting(place) = copy
-      tree%nodes(node)%is_open = .false.
+      call set_open(b, tree, node, .false.)
       b%open(k) = copy
-      tree%nodes(copy)%is_open = .true.
+      call set_open(b, tree, copy, .true.)
       if (last == block) mark = place + 1
       call remove_node(tree, last)
       call append_node(tree, last, copy, 0)
@@ -149,6 +149,6 @@ contains
     b%open(at + 2:b%depth + 1) = b%open(at + 1:b%depth)
     b%open(at + 1) = node
     b%depth = b%depth + 1
-    tree%nodes(node)%is_open = .true.
+    call set_open(b, tree, node, .true.)
   end subroutine open_behind
 end module html_adoption

@@ -7,8 +7,8 @@ module html_building
   use html_trees
   implicit none
   private
-  public :: tree_builder, current, adjusted_current, has_mark, is_html, is_scope_end, find_open, pop, pop_until, pop_to, push, &
-            remove_open, insert_element, insert_plain, insert_foreign, insert_text, insert_note, find_place, close_implied, &
+  public :: tree_builder, current, adjusted_current, has_mark, is_html, is_scope_end, find_open, set_open, pop, &
+            pop_until, pop_to, push, remove_open, insert_element, insert_plain, insert_foreign, insert_text, insert_note, find_place, close_implied, &
             close_p, reconstruct, push_formatting, push_marker, clear_formatting, find_formatting, remove_formatting, &
             new_element, has_template, is_in_template, copy_attributes, same_name, copy_element, is_one_of
   public :: in_scope, in_list_scope, in_button_scope, in_table_scope, most_open, most_formatting, most_templates
@@ -26,6 +26,7 @@ module html_building
   type :: tree_builder
     integer :: rules = initial, earlier_rules = initial
     integer :: open(most_open) = 0, depth = 0
+    integer :: open_count(0:tag_count) = 0           ! open elements of each tag, in any name space
     integer :: formatting(most_formatting) = 0, formatting_count = 0                       ! 0 is a marker
     integer :: templates(most_templates) = 0, template_count = 0                           ! rules in open templates
     integer :: head = 0, form = 0
@@ -95,6 +96,8 @@ contains
     type(tree_builder), intent(in) :: b
     type(html_tree), intent(in) :: tree
     integer, intent(in) :: tags(:), scope
+    at = 0
+    if (all(b%open_count(tags) == 0)) return
     do at = b%depth, 1, -1
       if (is_one_of(tree, b%open(at), tags)) return
       if (is_scope_end(tree, b%open(at), scope)) exit
@@ -136,8 +139,19 @@ contains
     call make_level(b, tree)
     b%depth = b%depth + 1
     b%open(b%depth) = node
-    tree%nodes(node)%is_open = .true.
+    call set_open(b, tree, node, .true.)
   end subroutine push
+
+  subroutine set_open(b, tree, node, is_open)        ! with each change of b%open
+    type(tree_builder), intent(inout) :: b
+    type(html_tree), intent(inout) :: tree
+    integer, intent(in) :: node
+    logical, intent(in) :: is_open
+    integer :: tag
+    tag = tree%nodes(node)%tag
+    tree%nodes(node)%is_open = is_open
+    b%open_count(tag) = b%open_count(tag) + merge(1, -1, is_open)
+  end subroutine set_open
 
   subroutine make_level(b, tree)       ! before a node is placed that will be open
     type(tree_builder), intent(inout) :: b
@@ -149,7 +163,7 @@ contains
     type(tree_builder), intent(inout) :: b
     type(html_tree), intent(inout) :: tree
     if (b%depth < 2) return
-    tree%nodes(b%open(b%depth))%is_open = .false.
+    call set_open(b, tree, b%open(b%depth), .false.)
     b%depth = b%depth - 1
   end subroutine pop
 
@@ -183,7 +197,7 @@ contains
     if (at < 1) return
     b%open(at:b%depth - 1) = b%open(at + 1:b%depth)
     b%depth = b%depth - 1
-    tree%nodes(node)%is_open = .false.
+    call set_open(b, tree, node, .false.)
   end subroutine remove_open
 
   subroutine close_implied(b, tree, except, thoroughly)          ! elements whose end tag may be left out

@@ -1,6 +1,7 @@
 ! From the bytes of a page to UTF-8 with achar(10) as the only end of line. Sources: encoding.spec.whatwg.org, and
 ! html.spec.whatwg.org/multipage/parsing.html#determining-the-character-encoding.
 module html_charsets
+  use html_asian_charsets, only: is_asian, from_asian
   use html_charset_table, only: one_byte_charsets, charset_codes, charset_labels, charset_names, charset_of_label, &
                                 charset_windows_1252, charset_utf_8, charset_utf_16le, charset_utf_16be, charset_x_user_defined
   use html_letters, only: lower, blanks, add_code, make_room
@@ -127,7 +128,7 @@ contains
     code = sum
   end subroutine read_utf_8
 
-  ! is_known = .false.: a charset without a table here (gbk, gb18030, big5, euc-jp, iso-2022-jp, shift_jis, euc-kr, replacement)
+  ! is_known = .false.: no charset, or `replacement`, which stands for sets that no browser reads any more
   subroutine decode_text(bytes, charset, text, length, is_known)
     character(len=*), intent(in) :: bytes
     integer, intent(in) :: charset
@@ -143,6 +144,8 @@ contains
       call from_utf_16(bytes, charset == charset_utf_16be, text, length)
     else if ((charset > 0 .and. charset <= one_byte_charsets) .or. charset == charset_x_user_defined) then
       call from_one_byte(bytes, charset, text, length)
+    else if (is_asian(charset)) then
+      call from_asian(bytes, charset, text, length)
     else
       is_known = .false.
     end if

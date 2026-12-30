@@ -10,6 +10,13 @@ module html_charset_table
   integer, parameter, public :: charset_utf_16be = 30
   integer, parameter, public :: charset_x_user_defined = 31
   integer, parameter, public :: charset_replacement = 32
+  integer, parameter, public :: charset_gbk = 33
+  integer, parameter, public :: charset_gb18030 = 34
+  integer, parameter, public :: charset_big5 = 35
+  integer, parameter, public :: charset_euc_jp = 36
+  integer, parameter, public :: charset_iso_2022_jp = 37
+  integer, parameter, public :: charset_shift_jis = 38
+  integer, parameter, public :: charset_euc_kr = 39
   character(len=*), parameter, public :: charset_names = &
     'ibm866          iso-8859-2      iso-8859-3      iso-8859-4      iso-8859-5      iso-8859-6      iso-8859-7      iso-8859-8'// &
     '      iso-8859-10     iso-8859-13     iso-8859-14     iso-8859-15     iso-8859-16     koi8-r          koi8-u          maci'// &

@@ -5,7 +5,7 @@ address in a link to the one it means.
 
 It follows the standards of the WHATWG for [HTML](https://html.spec.whatwg.org/multipage/parsing.html) and [URLs](https://url.spec.whatwg.org) and passes the published tests of
 [html5lib](https://github.com/html5lib/html5lib-tests) for tokens and character sets and those of the
-[web platform](https://github.com/web-platform-tests/wpt) for trees and URLs. Not covered are pages that change while they are read (`document.write`) and the new
+[web platform](https://github.com/web-platform-tests/wpt) for trees, URLs and the character sets of East Asia. Not covered are pages that change while they are read (`document.write`) and the new
 element `selectedcontent`.
 
 ```fortran
@@ -27,7 +27,7 @@ end do
 | Procedure | |
 |---|---|
 | `choose_charset(bytes, header)` | the character set that the header, a mark at the beginning or the page itself names |
-| `decode_text(bytes, charset, text, length, is_known)` | UTF-8 from UTF-8, UTF-16 and the sets with one byte per character. `is_known` is false for the others, such as GBK and Shift_JIS |
+| `decode_text(bytes, charset, text, length, is_known)` | UTF-8 from all character sets that browsers read, with GBK, gb18030, Big5, EUC-JP, ISO-2022-JP, Shift_JIS and EUC-KR. `is_known` is false for `replacement`, which stands for sets that they refuse |
 | `parse_html(page, tree)` | the tree of a page |
 | `parse_part(page, name, space, tree)` | the tree of what could stand in the element `name` |
 | `find_attribute`, `has_attribute`, `node_name`, `next_node`, `node_after` | reading of the tree |
@@ -53,5 +53,5 @@ WEB_STANDARDS=FOLDER fpm test
 fpm run --profile release html_speed -- FILE...
 ```
 
-`tools/tables.py` writes the tables of names, references and character sets from the published ones, `tools/unicode_tables.py` those for names of
-hosts from the Unicode tables.
+`tools/tables.py` writes the tables of names, references and character sets from the published ones, `tools/asian_tables.py` those of the character
+sets of East Asia, `tools/unicode_tables.py` those for names of hosts from the Unicode tables.

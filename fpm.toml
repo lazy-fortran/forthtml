@@ -4,7 +4,7 @@ license = "MIT"
 author = "Christopher Albert"
 maintainer = "albert@tugraz.at"
 copyright = "Copyright 2026, Christopher Albert"
-description = "HTML as browsers read it, character sets and URLs, by the standards of the WHATWG"
+description = "HTML and URLs as browsers read them, and character sets, by the standards of the WHATWG"
 
 [build]
 auto-executables = false
@@ -25,6 +25,11 @@ main = "html_standard.f90"
 name = "html_limits"
 source-dir = "test/limits"
 main = "html_limits.f90"
+
+[[test]]
+name = "url_limits"
+source-dir = "test/url_limits"
+main = "url_limits.f90"
 
 [fortran]
 implicit-typing = false

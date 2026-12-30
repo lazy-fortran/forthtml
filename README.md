@@ -1,10 +1,11 @@
 # forthtml
 
-HTML as browsers read it, in Fortran: from the bytes of a page to a tree of elements and texts, however broken the page is.
+HTML and URLs as browsers read them, in Fortran: from the bytes of a page to a tree of elements and texts, however broken the page is, and from the
+address in a link to the one it means.
 
-It follows the [HTML standard](https://html.spec.whatwg.org/multipage/parsing.html) of the WHATWG and passes the published tests of
+It follows the standards of the WHATWG for [HTML](https://html.spec.whatwg.org/multipage/parsing.html) and [URLs](https://url.spec.whatwg.org) and passes the published tests of
 [html5lib](https://github.com/html5lib/html5lib-tests) for tokens and character sets and those of the
-[web platform](https://github.com/web-platform-tests/wpt) for trees. Not covered are pages that change while they are read (`document.write`) and the new
+[web platform](https://github.com/web-platform-tests/wpt) for trees and URLs. Not covered are pages that change while they are read (`document.write`) and the new
 element `selectedcontent`.
 
 ```fortran
@@ -31,6 +32,18 @@ end do
 | `parse_part(page, name, space, tree)` | the tree of what could stand in the element `name` |
 | `find_attribute`, `has_attribute`, `node_name`, `next_node`, `node_after` | reading of the tree |
 
+```fortran
+use web_urls
+type(web_url) :: base, url
+
+call read_url('http://example.org/a/b?c', base, is_right)
+call read_url('../d?ä', url, is_right, base)         ! url%text(1:url%length) is http://example.org/d?%C3%A4
+print *, url%text(url%path(1):url%path(2))           ! also scheme, user, password, host, port, query and fragment
+```
+
+Names of hosts with other letters become `xn--...`, and IPv4 and IPv6 addresses get their usual form. A query is always written in UTF-8, while a browser
+takes the character set of the page.
+
 A tree has at most a million nodes (`most_nodes`), and `is_cut` says that the page had more. Elements deeper than 512 become siblings, and an element
 has at most 256 attributes. A page needs no recursion, and one variable for each thread is enough to read pages in parallel.
 
@@ -40,4 +53,5 @@ WEB_STANDARDS=FOLDER fpm test
 fpm run --profile release html_speed -- FILE...
 ```
 
-`tools/tables.py` writes the tables of names, references and character sets from the published ones.
+`tools/tables.py` writes the tables of names, references and character sets from the published ones, `tools/unicode_tables.py` those for names of
+hosts from the Unicode tables.

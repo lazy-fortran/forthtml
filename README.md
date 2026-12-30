@@ -47,6 +47,27 @@ takes the character set of the page.
 A tree has at most a million nodes (`most_nodes`), and `is_cut` says that the page had more. Elements deeper than 512 become siblings, and an element
 has at most 256 attributes. A page needs no recursion, and one variable for each thread is enough to read pages in parallel.
 
+## Formulas and code
+
+```fortran
+use tex_formulas
+type(tex_tree) :: tree
+type(html_text) :: out
+
+call formula_to_mathml('\frac{a}{b} \tag{1}', .true., tree, out, is_right)   ! out%bytes(1:out%length) is <math display="block">...</math>
+out%length = 0
+call formula_to_plain('x^2 \leq \alpha_i', tree, out, is_right)           ! x² ≤ αᵢ
+```
+
+`tex_formulas` reads the TeX of web pages: LaTeX with the commands of AMS, those of Wikipedia, KaTeX and MathJax and what LaTeXML writes. It gives
+[MathML Core](https://www.w3.org/TR/mathml-core/), which browsers show without a script, with the TeX as its annotation. The page needs `tex_style`
+among its styles. A formula that cannot be read, with unknown commands or definitions of its own, is refused as a whole and adds nothing, so that the caller can show the TeX. A formula has at most 20000 bytes and a
+depth of 48. If `tree%tag > 0`, `add_tag` adds the number of the equation.
+
+`colour_code(name, code, out)` of `code_colours` puts comments, strings, numbers and keywords into `<span class="code-c">` and the like, by the name that
+stands behind the fence of a code block. Its text stays the same, and code in an unknown language gets no colours. `code_style` has the colours for
+light and dark pages, with a contrast of at least 6 to 1 on white and on #1a1d21.
+
 ```sh
 tools/standards.sh FOLDER                 # fetches the published tests
 WEB_STANDARDS=FOLDER fpm test
@@ -54,4 +75,5 @@ fpm run --profile release html_speed -- FILE...
 ```
 
 `tools/tables.py` writes the tables of names, references and character sets from the published ones, `tools/asian_tables.py` those of the character
-sets of East Asia, `tools/unicode_tables.py` those for names of hosts from the Unicode tables.
+sets of East Asia, `tools/unicode_tables.py` those for names of hosts from the Unicode tables. `tools/tex_tables.py` writes the names
+of the signs of TeX from the table of [KaTeX](https://github.com/KaTeX/KaTeX).

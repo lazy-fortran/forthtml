@@ -129,7 +129,8 @@ def charsets():
     labels.sort()
     body = f'  integer, parameter, public :: one_byte_charsets = {len(ONE_BYTE)}\n'
     body += ''.join(f'  integer, parameter, public :: charset_{n.replace("-", "_")} = {order.index(n) + 1}\n'
-                    for n in ('windows-1252', 'utf-8', 'utf-16le', 'utf-16be', 'x-user-defined', 'replacement'))
+                    for n in ('windows-1252', 'utf-8', 'utf-16le', 'utf-16be', 'x-user-defined', 'replacement', 'gbk', 'gb18030',
+                              'big5', 'euc-jp', 'iso-2022-jp', 'shift_jis', 'euc-kr'))
     body += quoted('charset_names', ''.join(n.ljust(16) for n in order))
     body += '  ! each label between blanks, in the order of charset_of_label\n'
     body += quoted('charset_labels', ' ' + ' '.join(label for label, _ in labels) + ' ')

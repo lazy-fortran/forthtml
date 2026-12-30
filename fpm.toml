@@ -11,7 +11,7 @@ auto-executables = false
 auto-tests = false
 
 [dev-dependencies]
-fortstd = { git = "https://github.com/lazy-fortran/fortstd.git", rev = "60fbcff9dd58d473d17b5422cb450d5fae2f8922" }
+fortstd = { git = "https://github.com/lazy-fortran/fortstd.git", rev = "69789a3e24a0400fb2647d8de2ffe789d3959c9c" }
 
 [[executable]]
 name = "html_speed"

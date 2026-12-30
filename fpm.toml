@@ -31,6 +31,11 @@ name = "url_limits"
 source-dir = "test/url_limits"
 main = "url_limits.f90"
 
+[[test]]
+name = "formulas"
+source-dir = "test/formulas"
+main = "formulas.f90"
+
 [fortran]
 implicit-typing = false
 implicit-external = false

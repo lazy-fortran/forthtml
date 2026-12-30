@@ -1,0 +1,32 @@
+name = "forthtml"
+version = "0.1.0"
+license = "MIT"
+author = "Christopher Albert"
+maintainer = "albert@tugraz.at"
+copyright = "Copyright 2026, Christopher Albert"
+description = "HTML as browsers read it, character sets and URLs, by the standards of the WHATWG"
+
+[build]
+auto-executables = false
+auto-tests = false
+
+[dev-dependencies]
+fortstd = { git = "https://github.com/lazy-fortran/fortstd.git", rev = "5f0f93f3c9f92bdbae9d2e5379906e98884fe004" }
+
+[[executable]]
+name = "html_speed"
+main = "html_speed.f90"
+
+[[test]]
+name = "html_standard"
+main = "html_standard.f90"
+
+[[test]]
+name = "html_limits"
+source-dir = "test/limits"
+main = "html_limits.f90"
+
+[fortran]
+implicit-typing = false
+implicit-external = false
+source-form = "free"

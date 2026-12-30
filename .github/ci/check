@@ -1,0 +1,8 @@
+#!/bin/sh
+# The usual check with the published tests of the HTML standard
+set -eu
+WEB_STANDARDS="${TMPDIR:-/tmp}/web-standards"
+export WEB_STANDARDS
+tools/standards.sh "$WEB_STANDARDS"
+fo build
+fo test --all

@@ -57,16 +57,28 @@ contains
     if (index(name, 'Over') == 1) how = 1
   end subroutine sign_above
 
-  pure function behind_name(list, name) result(sign) ! empty: the name is not there
+  pure integer function place_behind(list, name) result(at)      ! 0: the name is not there
     character(len=*), intent(in) :: list, name
-    character(len=:), allocatable :: sign
-    integer :: at
-    sign = ''
+    at = 0
     if (scan(name(1:1), '^_~`''') > 0) return          ! '\_' is no name of the list, but a sign in it
     at = index(list, ' '//name//' ')
-    if (at == 0) return
-    at = at + len(name) + 2
-    sign = list(at:at + index(list(at:), ' ') - 2)
+    if (at > 0) at = at + len(name) + 2
+  end function place_behind
+
+  pure integer function length_behind(list, name) result(length)
+    character(len=*), intent(in) :: list, name
+    integer :: at
+    length = 0
+    at = place_behind(list, name)
+    if (at > 0) length = index(list(at:), ' ') - 1
+  end function length_behind
+
+  pure function behind_name(list, name) result(sign) ! empty: the name is not there
+    character(len=*), intent(in) :: list, name
+    character(len=length_behind(list, name)) :: sign
+    integer :: at
+    at = place_behind(list, name)
+    if (at > 0) sign = list(at:)
   end function behind_name
 
   recursive subroutine read_stacked(r, tex, tree, name, node)

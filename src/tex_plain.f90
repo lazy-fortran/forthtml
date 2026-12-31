@@ -49,7 +49,8 @@ contains
         mark = tree%nodes(base)%next
         length = out%length
         call write_plain(tree, base, out)
-        if (letters_in(out%bytes(length + 1:out%length)) == 1) call add(out, combining(node_text(tree, mark)))
+        if (letters_in(out%bytes(length + 1:out%length)) == 1) &
+          call add(out, trim(combining(node_text(tree, mark))))
       case (a_grid)
         call write_grid(tree, node, out)
       case (hidden)
@@ -194,7 +195,7 @@ contains
       call code_at(text(at:), code, bytes)
       place = index(signs, text(at:at + bytes - 1))
       if (place == 0) exit
-      call add(out, letter_number(moved, letters_in(signs(1:place - 1)) + 1))
+      call add(out, trim(letter_number(moved, letters_in(signs(1:place - 1)) + 1)))
       at = at + bytes
     end do
     if (at > len(text)) return
@@ -218,7 +219,7 @@ contains
   pure function letter_number(text, number) result(letter)
     character(len=*), intent(in) :: text
     integer, intent(in) :: number
-    character(len=:), allocatable :: letter
+    character(len=4) :: letter
     integer :: at, i, code, bytes
     at = 1
     do i = 1, number
@@ -230,7 +231,7 @@ contains
 
   pure function combining(mark) result(sign)         ! with the letter before it, empty: there is none
     character(len=*), intent(in) :: mark
-    character(len=:), allocatable :: sign
+    character(len=3) :: sign
     character(len=*), parameter :: marks = 'ˆ˜¯˙¨ˇ˘´˚', signs = '̂̃̄̇̈̌̆́̊'
     integer :: at
     sign = ''

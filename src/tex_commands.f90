@@ -317,13 +317,14 @@ contains
     i = 0
     if (last(3) >= first(3)) i = merge(1, 0, verify(tex(first(3):last(3)), '0. ptem') == 0)
     call read_parts(r, tex, tree, style, i, fraction)
-    if (r%is_right) call put_fences(tree, fraction, fence_in(tex(first(1):last(1))), fence_in(tex(first(2):last(2))), 1)
+    if (r%is_right) call put_fences(tree, fraction, trim(fence_in(tex(first(1):last(1)))), &
+      trim(fence_in(tex(first(2):last(2)))), 1)
     call put_style(tree, fraction, style, node)
   end subroutine read_general_fraction
 
   pure function fence_in(text) result(fence)         ! of the first signs that are one
     character(len=*), intent(in) :: text
-    character(len=:), allocatable :: fence
+    character(len=3) :: fence
     integer :: at
     fence = ''
     at = scan(text, '()[]{}|')

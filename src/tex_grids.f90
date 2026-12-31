@@ -52,10 +52,8 @@ contains
 
   pure function trim_star(name) result(short)
     character(len=*), intent(in) :: name
-    character(len=:), allocatable :: short
+    character(len=len(name) - merge(1, 0, index(name, '*', back=.true.) == len(name) .and. name /= '')) :: short
     short = name
-    if (len(name) == 0) return
-    if (name(len(name):) == '*') short = name(1:len(name) - 1)
   end function trim_star
 
   recursive subroutine read_grid(r, tex, tree, name, columns, fences, node)
